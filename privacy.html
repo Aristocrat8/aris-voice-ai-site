@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ArIS Voice AI</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #07080c; color: #eef1f7; line-height: 1.7;
+      margin: 0; padding: 32px 20px 80px;
+      background-image: radial-gradient(circle at 85% 10%, rgba(239,68,68,0.16), transparent 45%);
+    }
+    .card {
+      max-width: 820px; margin: 0 auto; padding: 38px 36px;
+      background: rgba(18, 20, 28, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 26px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    a.back { color: #ef4444; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block; margin-bottom: 18px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: #ff6b6b; margin-top: 28px; }
+    .meta { color: rgba(238,241,247,0.6); font-size: 0.9rem; margin-bottom: 24px; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; color: rgba(238,241,247,0.86); }
+    p { color: rgba(238,241,247,0.86); }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <a class="back" href="/">← Back to ArIS Voice AI</a>
+    <h1>Privacy Policy — ArIS Voice AI</h1>
+    <p class="meta">Effective Date: December 23, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
+
+    <p><strong>ArIS Voice AI</strong> is a voice assistant for English and Indian languages. ArIS Studio runs no server that receives your data. We do not show ads, sell data, or track you, and we never receive your API keys, voice, or chat history. Some features send data from your phone to a service you choose. This policy lists each one.</p>
+
+    <h2>1. Microphone, Offline Wake Word &amp; Speech</h2>
+    <ul>
+      <li><strong>On-Device Wake Word:</strong> Optional wake-word detection (<code>"Hey Aris"</code> / <code>"Aris"</code>) is off by default and listens only while the app is open. It runs on your device using Sherpa-ONNX. This audio is not recorded, saved, or sent anywhere.</li>
+      <li><strong>Speech Recognition &amp; Text-to-Speech:</strong> After the wake word or a tap, your spoken command is turned into text by your phone's speech recognition service, and replies are read by its text-to-speech service. On most phones these are provided by Google and may process audio on Google's servers under Google's privacy policy. The app itself does not keep the audio.</li>
+    </ul>
+
+    <h2>2. AI Models &amp; Your Keys</h2>
+    <ul>
+      <li><strong>On-Device Offline AI Mode (LiteRT-LM):</strong> If you choose <em>On-Device AI (100% Offline)</em> in Settings and tap Download, the app fetches an open-source <code>.litertlm</code> model file directly from Hugging Face (<code>litert-community</code>) into private app storage. Once downloaded, prompts and replies run completely offline on your phone's GPU or CPU and never leave your device. You can delete downloaded models anytime in Settings.</li>
+      <li><strong>Bring-Your-Own AI Key Mode:</strong> When you enter your own API key (Google Gemini, OpenRouter, NVIDIA NIM, OpenAI, or Anthropic), your question and up to eight recent messages from the current chat go directly over HTTPS from your device to that provider. The provider handles them under its own privacy policy, and some free plans allow providers to use submitted text to improve their products. Keys are stored per provider, encrypted locally with Android Keystore AES-256-GCM, and excluded from Android cloud backups (<code>allowBackup="false"</code>).</li>
+      <li><strong>Optional Your Own PC Mode:</strong> If you explicitly configure a local Wi-Fi or Tailscale (<code>*.ts.net</code>) OpenAI-compatible PC server in Settings, the same text goes to your own PC instead. A plain <code>http://</code> address on home Wi-Fi is not encrypted; Tailscale encrypts the connection.</li>
+      <li><strong>Offline Device Commands:</strong> Alarms, timers, flashlight, volume, battery status, app launching, and doorbell history queries are carried out on your device and are not sent to an AI provider. If you speak them, speech recognition works as described in section 1.</li>
+    </ul>
+
+    <h2>3. Notification Access (Optional — Doorbell &amp; Smart Home Alerts)</h2>
+    <p>Notification Listener access is off by default. If you opt in via Android settings, ArIS Voice AI inspects notifications exclusively from supported smart-home and doorbell apps (Google Home, Qubo, Ring, Nest, Eufy, Blink, Wyze, Arlo, EZVIZ, Hik-Connect, Tapo, Alexa, SmartThings, Mi Home, Philips Hue, Smart Life) solely to read visitor and doorbell alerts aloud and store the latest 30 alerts on your device. Alerts are not sent to an AI provider. Notifications from all other apps are ignored and never stored.</p>
+
+    <h2>4. Accessibility Service (Optional — ArIS Smart Home Pilot)</h2>
+    <p><strong>ArIS Smart Home Pilot</strong> (<code>AccessibilityService</code>) is off by default and activates only when you explicitly enable it in Android Accessibility settings and issue a smart-home voice command:</p>
+    <ul>
+      <li>While it carries out your command, it reads the labels of buttons and devices visible in Google Home, which can include room and device names. It sends your command and these labels to the AI provider or PC you chose, which picks what to tap or scroll.</li>
+      <li>Reads and taps only inside the Google Home app, and stops if another app comes to the front. It skips password fields and removes card numbers and 4–8 digit codes before sending labels.</li>
+      <li>Automatically stops after 5 minutes, stops immediately when the screen locks, and displays an always-visible crimson <strong>STOP ArIS</strong> button.</li>
+    </ul>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>Preferences, encrypted API keys, and recent doorbell alerts are stored only on your device. Chat messages are kept in memory and disappear when the app closes. Text already sent to an AI provider is kept or deleted under that provider's policy. Erase everything anytime in <strong>Settings &rarr; Clear All Keys &amp; Local History</strong> or by uninstalling the app.</p>
+
+    <h2>6. Contact</h2>
+    <p>Questions about this Privacy Policy can be directed to ArIS Studio via the developer support email listed on the Google Play Store page for <code>in.co.arisstudio.voiceai</code>.</p>
+  </article>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Companion Setup — ArIS Voice AI</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #07080c; color: #eef1f7; line-height: 1.7;
+      margin: 0; padding: 32px 20px 80px;
+      background-image: radial-gradient(circle at 15% 10%, rgba(239,68,68,0.16), transparent 45%);
+    }
+    .card {
+      max-width: 820px; margin: 0 auto; padding: 38px 36px;
+      background: rgba(18, 20, 28, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 26px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    a.back { color: #ef4444; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block; margin-bottom: 18px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: #ff6b6b; margin-top: 28px; }
+    pre {
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; color: #f8fafc;
+    }
+    code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+    h3 { font-size: 1rem; margin: 22px 0 6px; }
+    p, li { color: rgba(238,241,247,0.86); }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <a class="back" href="/">← Back to ArIS Voice AI</a>
+    <h1>Use the AI on Your Own PC (Optional)</h1>
+    <p>You do <em>not</em> need a PC to use <strong>ArIS Voice AI</strong>. The wake word, device commands, Google Home, and doorbell alerts work without one, and you can use your own cloud AI key for questions.</p>
+    <p>Connect a PC only if you want your questions answered by a model running on your own computer, with Ollama or another OpenAI-compatible server.</p>
+
+    <h2>Before you start: keep Ollama private</h2>
+    <p>Ollama has no password. Anyone who can reach its port can use your PC's models, and can also download or delete them. Do <strong>not</strong> set <code>OLLAMA_HOST=0.0.0.0</code> without a firewall rule, and never forward its port on your router. Use one of the two setups below.</p>
+
+    <h2>1. Install Ollama and a model</h2>
+    <p>Install <a href="https://ollama.com/download" style="color:#ff6b6b;">Ollama</a> on your PC, then download a model that suits your graphics card. For example:</p>
+    <pre>ollama pull gemma3:12b</pre>
+
+    <h2>2. Choose how your phone connects</h2>
+    <h3>Option A: Tailscale (recommended)</h3>
+    <p>Only devices in your own Tailscale network can connect. The connection is encrypted and also works away from home.</p>
+    <ol>
+      <li>Install <a href="https://tailscale.com/download" style="color:#ff6b6b;">Tailscale</a> on your PC and your phone, and sign in to the same account on both.</li>
+      <li>On the PC, run <code>tailscale ip -4</code>. It prints an address that starts with <code>100.</code></li>
+      <li>Quit Ollama from the system tray. Then start it on that address only (Windows Command Prompt; use your own address):</li>
+    </ol>
+    <pre>set OLLAMA_HOST=100.101.102.103:11434
+ollama serve</pre>
+    <p>In the app, the server address is then <code>http://100.101.102.103:11434</code>.</p>
+    <p>If the phone cannot connect, open PowerShell as administrator and allow only Tailscale addresses. Then follow <em>If Windows shows a firewall prompt</em> below.</p>
+    <pre>New-NetFirewallRule -DisplayName "Ollama over Tailscale" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 100.64.0.0/10</pre>
+
+    <h3>Option B: Home Wi-Fi, limited to your phone</h3>
+    <p>Use this only on a network you trust: the connection is not encrypted. In these examples the PC is <code>192.168.1.50</code> and the phone is <code>192.168.1.60</code>. Replace both with your own addresses, and reserve them in your router so that they do not change.</p>
+    <ol>
+      <li>Open PowerShell as administrator and allow only your phone:</li>
+    </ol>
+    <pre>New-NetFirewallRule -DisplayName "Ollama from my phone" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 192.168.1.60</pre>
+    <ol start="2">
+      <li>Quit Ollama from the system tray. Then start it in Command Prompt:</li>
+    </ol>
+    <pre>set OLLAMA_HOST=192.168.1.50:11434
+ollama serve</pre>
+
+    <h3>If Windows shows a firewall prompt</h3>
+    <p>Choose <strong>Cancel</strong>. Allowing it would let every device on the network in. Cancel makes Windows add rules that block Ollama, and those rules also block your phone, so remove them. In PowerShell as administrator, run:</p>
+    <pre>Get-NetFirewallApplicationFilter | Where-Object Program -like '*ollama*' | Get-NetFirewallRule | Where-Object Direction -eq 'Inbound' | Remove-NetFirewallRule</pre>
+    <p>This removes the inbound rules that Windows made for the Ollama program, including any older rule that let every device in. It keeps the rule you added for your phone.</p>
+
+    <h2>3. Connect from the app</h2>
+    <ol>
+      <li>Open <strong>ArIS Voice AI</strong> and tap <strong>Settings</strong> (gear icon).</li>
+      <li>Under <em>AI Brain Provider</em>, select <strong>Your Own PC (Optional)</strong>.</li>
+      <li>Enter the server address from step 2 and the Model ID, for example <code>gemma3:12b</code>. Leave the pairing key empty for Ollama. Fill it in only if your server needs an <code>Authorization: Bearer</code> key.</li>
+      <li>Tap <strong>Save AI Configuration</strong> and ask a question.</li>
+    </ol>
+  </article>
+</body>
+</html>
