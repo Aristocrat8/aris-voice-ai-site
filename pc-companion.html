@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PC setup: ArIS Voice AI</title>
   <meta name="theme-color" content="#06080c" />
+  <meta name="description" content="Connect ArIS Voice AI to a model running on your own PC with Ollama, over Tailscale or your home Wi-Fi." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
@@ -18,61 +19,89 @@
     </nav>
   </header>
   <main class="wrap">
-  <article class="article">
-    <h1>Use the AI on Your Own PC (Optional)</h1>
-    <p>You do <em>not</em> need a PC to use <strong>ArIS Voice AI</strong>. The wake word, device commands, Google Home, and doorbell alerts work without one, and you can use your own cloud AI key for questions.</p>
-    <p>Connect a PC only if you want your questions answered by a model running on your own computer, with Ollama or another OpenAI-compatible server.</p>
+    <div class="setup-hero">
+      <div>
+        <h1>Use the AI on <span class="painted">your own PC</span></h1>
+        <p>Your questions go to a model running on your computer, with Ollama or another OpenAI-compatible server.</p>
+        <p>This is optional. The wake word, device commands, Google Home and doorbell alerts all work without a PC.</p>
+      </div>
+      <canvas id="link" role="img" aria-label="A phone and a PC drawn in light, joined by a moving ribbon"></canvas>
+    </div>
 
-    <h2>Before you start: keep Ollama private</h2>
-    <p>Ollama has no password. Anyone who can reach its port can use your PC's models, and can also download or delete them. Do <strong>not</strong> set <code>OLLAMA_HOST=0.0.0.0</code> without a firewall rule, and never forward its port on your router. Use one of the two setups below.</p>
+    <section class="warning">
+      <h2>First, keep Ollama private</h2>
+      <p>Ollama has no password. Anyone who can reach its port can use your PC's models, and can also download or delete them. Do <strong>not</strong> set <code>OLLAMA_HOST=0.0.0.0</code> without a firewall rule, and never forward its port on your router. Use one of the two setups below.</p>
+    </section>
 
-    <h2>1. Install Ollama and a model</h2>
-    <p>Install <a href="https://ollama.com/download">Ollama</a> on your PC, then download a model that suits your graphics card. For example:</p>
-    <pre>ollama pull gemma3:12b</pre>
+    <section class="step">
+      <div class="step-title"><span class="painted" aria-hidden="true">1</span><h2>Install Ollama and a model</h2></div>
+      <div class="step-body">
+        <p>Install <a href="https://ollama.com/download">Ollama</a> on your PC, then download a model that suits your graphics card. For example:</p>
+        <pre>ollama pull gemma3:12b</pre>
+      </div>
+    </section>
 
-    <h2>2. Choose how your phone connects</h2>
-    <h3>Option A: Tailscale (recommended)</h3>
-    <p>Only devices in your own Tailscale network can connect. The connection is encrypted and also works away from home.</p>
-    <ol>
-      <li>Install <a href="https://tailscale.com/download">Tailscale</a> on your PC and your phone, and sign in to the same account on both.</li>
-      <li>On the PC, run <code>tailscale ip -4</code>. It prints an address that starts with <code>100.</code></li>
-      <li>Quit Ollama from the system tray. Then start it on that address only (Windows Command Prompt; use your own address):</li>
-    </ol>
-    <pre>set OLLAMA_HOST=100.101.102.103:11434
+    <section class="step">
+      <div class="step-title"><span class="painted" aria-hidden="true">2</span><h2>Choose how your phone connects</h2></div>
+      <div class="step-body">
+        <div class="tabs" role="tablist" aria-label="Connection" hidden>
+          <button type="button" role="tab" id="tab-a" aria-controls="option-a">Tailscale</button>
+          <button type="button" role="tab" id="tab-b" aria-controls="option-b">Home Wi-Fi</button>
+        </div>
+
+        <div class="option" id="option-a" role="tabpanel" aria-labelledby="tab-a">
+          <h3>Tailscale (recommended)</h3>
+          <p>Only devices in your own Tailscale network can connect. The connection is encrypted and also works away from home.</p>
+          <ol>
+            <li>Install <a href="https://tailscale.com/download">Tailscale</a> on your PC and your phone, and sign in to the same account on both.</li>
+            <li>On the PC, run <code>tailscale ip -4</code>. It prints an address that starts with <code>100.</code></li>
+            <li>Quit Ollama from the system tray. Then start it on that address only (Windows Command Prompt; use your own address):</li>
+          </ol>
+          <pre>set OLLAMA_HOST=100.101.102.103:11434
 ollama serve</pre>
-    <p>In the app, the server address is then <code>http://100.101.102.103:11434</code>.</p>
-    <p>If the phone cannot connect, open PowerShell as administrator and allow only Tailscale addresses. Then follow <em>If Windows shows a firewall prompt</em> below.</p>
-    <pre>New-NetFirewallRule -DisplayName "Ollama over Tailscale" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 100.64.0.0/10</pre>
+          <p>In the app, the server address is then <code>http://100.101.102.103:11434</code>.</p>
+          <p>If the phone cannot connect, open PowerShell as administrator and allow only Tailscale addresses. Then follow <em>If Windows shows a firewall prompt</em> below.</p>
+          <pre>New-NetFirewallRule -DisplayName "Ollama over Tailscale" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 100.64.0.0/10</pre>
+        </div>
 
-    <h3>Option B: Home Wi-Fi, limited to your phone</h3>
-    <p>Use this only on a network you trust: the connection is not encrypted. In these examples the PC is <code>192.168.1.50</code> and the phone is <code>192.168.1.60</code>. Replace both with your own addresses, and reserve them in your router so that they do not change.</p>
-    <ol>
-      <li>Open PowerShell as administrator and allow only your phone:</li>
-    </ol>
-    <pre>New-NetFirewallRule -DisplayName "Ollama from my phone" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 192.168.1.60</pre>
-    <ol start="2">
-      <li>Quit Ollama from the system tray. Then start it in Command Prompt:</li>
-    </ol>
-    <pre>set OLLAMA_HOST=192.168.1.50:11434
+        <div class="option" id="option-b" role="tabpanel" aria-labelledby="tab-b">
+          <h3>Home Wi-Fi, limited to your phone</h3>
+          <p>Use this only on a network you trust: the connection is not encrypted. In these examples the PC is <code>192.168.1.50</code> and the phone is <code>192.168.1.60</code>. Replace both with your own addresses, and reserve them in your router so that they do not change.</p>
+          <ol>
+            <li>Open PowerShell as administrator and allow only your phone:</li>
+          </ol>
+          <pre>New-NetFirewallRule -DisplayName "Ollama from my phone" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 11434 -RemoteAddress 192.168.1.60</pre>
+          <ol start="2">
+            <li>Quit Ollama from the system tray. Then start it in Command Prompt:</li>
+          </ol>
+          <pre>set OLLAMA_HOST=192.168.1.50:11434
 ollama serve</pre>
+          <p>In the app, the server address is then <code>http://192.168.1.50:11434</code>.</p>
+        </div>
 
-    <h3>If Windows shows a firewall prompt</h3>
-    <p>Choose <strong>Cancel</strong>. Allowing it would let every device on the network in. Cancel makes Windows add rules that block Ollama, and those rules also block your phone, so remove them. In PowerShell as administrator, run:</p>
-    <pre>Get-NetFirewallApplicationFilter | Where-Object Program -like '*ollama*' | Get-NetFirewallRule | Where-Object Direction -eq 'Inbound' | Remove-NetFirewallRule</pre>
-    <p>This removes the inbound rules that Windows made for the Ollama program, including any older rule that let every device in. It keeps the rule you added for your phone.</p>
+        <h3 class="aside">If Windows shows a firewall prompt</h3>
+        <p>Choose <strong>Cancel</strong>. Allowing it would let every device on the network in. Cancel makes Windows add rules that block Ollama, and those rules also block your phone, so remove them. In PowerShell as administrator, run:</p>
+        <pre>Get-NetFirewallApplicationFilter | Where-Object Program -like '*ollama*' | Get-NetFirewallRule | Where-Object Direction -eq 'Inbound' | Remove-NetFirewallRule</pre>
+        <p>This removes the inbound rules that Windows made for the Ollama program, including any older rule that let every device in. It keeps the rule you added for your phone.</p>
+      </div>
+    </section>
 
-    <h2>3. Connect from the app</h2>
-    <ol>
-      <li>Open <strong>ArIS Voice AI</strong> and tap <strong>Settings</strong> (gear icon).</li>
-      <li>Under <em>AI Brain Provider</em>, select <strong>Your Own PC (Optional)</strong>.</li>
-      <li>Enter the server address from step 2 and the Model ID, for example <code>gemma3:12b</code>. Leave the pairing key empty for Ollama. Fill it in only if your server needs an <code>Authorization: Bearer</code> key.</li>
-      <li>Tap <strong>Save AI Configuration</strong> and ask a question.</li>
-    </ol>
-  </article>
+    <section class="step">
+      <div class="step-title"><span class="painted" aria-hidden="true">3</span><h2>Connect from the app</h2></div>
+      <div class="step-body">
+        <ol>
+          <li>Open <strong>ArIS Voice AI</strong> and tap <strong>Settings</strong> (gear icon).</li>
+          <li>Under <em>AI Brain Provider</em>, select <strong>Your Own PC (Optional)</strong>.</li>
+          <li>Enter the server address from step 2 and the Model ID, for example <code>gemma3:12b</code>. Leave the pairing key empty for Ollama. Fill it in only if your server needs an <code>Authorization: Bearer</code> key.</li>
+          <li>Tap <strong>Save AI Configuration</strong> and ask a question.</li>
+        </ol>
+      </div>
+    </section>
   </main>
   <footer class="wrap">
     <span>© 2026 ArIS Studio</span>
     <span><a href="privacy.html">Privacy policy</a><a href="pc-companion.html">PC setup</a></span>
   </footer>
+  <script src="assets/setup.js"></script>
 </body>
 </html>
