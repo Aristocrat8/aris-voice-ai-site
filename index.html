@@ -1,595 +1,116 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArIS Voice AI — Private Hands-Free Assistant</title>
-  <meta name="description" content="Private hands-free AI voice assistant for Android with an offline wake word, Google Home control, doorbell announcements, 11 language options, your own AI key, and an optional connection to your own PC." />
-  <meta property="og:title" content="ArIS Voice AI — Private Hands-Free Assistant" />
-  <meta property="og:description" content="Offline wake word, Google Home control, doorbell announcements, and your choice of AI provider or your own PC. No subscription to us, no ads." />
-  <meta property="og:image" content="https://assistant.aris-studio.co.in/assets/feature-graphic.png" />
-  <meta property="og:url" content="https://assistant.aris-studio.co.in/" />
-  <meta name="theme-color" content="#08090d" />
-  <link rel="icon" type="image/png" href="assets/app-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    /* Single-source three-triplet palette (liquid-glass-frontend) */
-    :root {
-      --rgb-accent: 52, 211, 153;
-      --rgb-gold: 234, 179, 8;
-      --rgb-ink: 238, 241, 247;
-      --bg: #07080c;
-      --fg: rgb(var(--rgb-ink));
-      --muted: rgba(var(--rgb-ink), 0.64);
-      --faint: rgba(var(--rgb-ink), 0.36);
-      --glass-bg: rgba(18, 20, 28, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-top: rgba(255, 255, 255, 0.24);
-      --inset-bg: rgba(255, 255, 255, 0.045);
-      --inset-border: rgba(255, 255, 255, 0.08);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    [data-theme="light"] {
-      --rgb-accent: 4, 120, 87;
-      --rgb-ink: 18, 20, 28;
-      --bg: #f6f4f0;
-      --fg: rgb(var(--rgb-ink));
-      --muted: rgba(var(--rgb-ink), 0.66);
-      --faint: rgba(var(--rgb-ink), 0.42);
-      --glass-bg: rgba(255, 255, 255, 0.44);
-      --glass-border: rgba(18, 20, 28, 0.10);
-      --glass-top: rgba(255, 255, 255, 0.85);
-      --inset-bg: rgba(18, 20, 28, 0.04);
-      --inset-border: rgba(18, 20, 28, 0.08);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-      transition: background 0.45s var(--ease), color 0.45s var(--ease);
-    }
-
-    /* Atmospheric colored backdrop so liquid glass has rich light to refract */
-    .atmosphere {
-      position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
-    }
-    .blob {
-      position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.42;
-      will-change: transform;
-      transition: transform 0.8s var(--ease);
-    }
-    .blob-1 {
-      width: 620px; height: 620px; top: -180px; right: -80px;
-      background: radial-gradient(circle, rgba(var(--rgb-accent), 0.85), rgba(var(--rgb-gold), 0.15) 65%, transparent);
-    }
-    .blob-2 {
-      width: 520px; height: 520px; bottom: -160px; left: -120px;
-      background: radial-gradient(circle, rgba(var(--rgb-gold), 0.55), rgba(var(--rgb-accent), 0.1) 68%, transparent);
-    }
-    .blob-3 {
-      width: 440px; height: 440px; top: 45%; left: 38%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 70%);
-    }
-    [data-theme="light"] .blob { opacity: 0.28; }
-
-    /* Subtle film grain */
-    .grain {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Real frosted liquid-glass surfaces (never nested backdrop-filter) */
-    .glass-surface {
-      background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        inset 0 1px 0 0 var(--glass-top),
-        0 24px 64px -24px rgba(0, 0, 0, 0.55);
-      border-radius: 26px;
-    }
-    [data-theme="light"] .glass-surface {
-      backdrop-filter: blur(22px) saturate(215%);
-      -webkit-backdrop-filter: blur(22px) saturate(215%);
-      box-shadow:
-        inset 0 1px 0 0 var(--glass-top),
-        0 20px 50px -24px rgba(18, 20, 28, 0.16);
-    }
-    .glass-inset {
-      background: var(--inset-bg);
-      border: 1px solid var(--inset-border);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
-      transition: transform 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .glass-inset:hover {
-      background: rgba(var(--rgb-accent), 0.10);
-      border-color: rgba(var(--rgb-accent), 0.38);
-      transform: translateY(-2px);
-    }
-
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-
-    /* Top Nav */
-    header.nav-wrap {
-      position: sticky; top: 16px; z-index: 40; padding: 0 24px;
-    }
-    .nav {
-      max-width: 1112px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px; border-radius: 999px;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg);
-    }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; }
-    .brand-name { font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: 0.04em; font-size: 0.98rem; }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
-      transition: color 0.25s var(--ease);
-    }
-    .nav-links a:hover { color: var(--fg); }
-    .theme-btn {
-      background: var(--inset-bg); border: 1px solid var(--inset-border); color: var(--fg);
-      width: 36px; height: 36px; border-radius: 999px; cursor: pointer; font-size: 1rem;
-      display: grid; place-items: center; transition: transform 0.25s var(--ease);
-    }
-    .theme-btn:hover { transform: scale(1.06); }
-
-    /* Asymmetric Editorial Hero */
-    .hero {
-      padding: 72px 0 64px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
-    }
-    .kicker {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: rgb(var(--rgb-accent));
-      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--rgb-accent));
-      box-shadow: 0 0 14px rgb(var(--rgb-accent));
-      animation: pulse 2s infinite ease-in-out;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
-
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.8rem, 5.8vw, 4.7rem);
-      line-height: 0.98; letter-spacing: -0.03em; font-weight: 800;
-      margin-bottom: 22px;
-    }
-    h1 em {
-      font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
-      font-size: 1.12em; color: rgb(var(--rgb-accent));
-    }
-    .hero-copy {
-      font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 30px;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 24px; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(135deg, rgb(4, 120, 87), rgb(15, 118, 110));
-      color: #fff; font-weight: 600; font-size: 0.98rem; text-decoration: none; cursor: pointer;
-      box-shadow: 0 14px 36px -10px rgba(var(--rgb-accent), 0.65);
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 42px -10px rgba(var(--rgb-accent), 0.85); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 22px; border-radius: 999px; text-decoration: none;
-      color: var(--fg); font-weight: 600; font-size: 0.95rem;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(var(--rgb-accent), 0.45); }
-
-    .hero-meta {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--faint);
-      display: flex; flex-wrap: wrap; gap: 16px;
-    }
-
-    /* Signature Moment: Interactive Live Neural Orb Stage */
-    .orb-stage {
-      padding: 28px; position: relative; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-    }
-    .orb-canvas-wrap {
-      position: relative; width: 260px; height: 260px; margin: 4px auto 16px; cursor: pointer;
-    }
-    #orbCanvas { width: 260px; height: 260px; display: block; }
-    .orb-state-pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em;
-      text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
-      background: rgba(var(--rgb-accent), 0.14); color: rgb(var(--rgb-accent));
-      border: 1px solid rgba(var(--rgb-accent), 0.32); margin-bottom: 10px;
-    }
-    .orb-reply {
-      min-height: 54px; font-size: 0.96rem; color: var(--fg); max-width: 340px; margin-bottom: 16px;
-      transition: opacity 0.25s var(--ease);
-    }
-    .demo-prompts {
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%;
-    }
-    .demo-chip {
-      padding: 8px 13px; font-size: 0.8rem; color: var(--fg); cursor: pointer;
-      font-family: inherit;
-    }
-
-    /* Asymmetric Editorial Bento (deliberately varied spans & visual weight) */
-    section.band { padding: 52px 0; }
-    .band-head {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
-      margin-bottom: 28px; flex-wrap: wrap;
-    }
-    .band-head h2 {
-      font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-      letter-spacing: -0.025em; line-height: 1.06;
-    }
-    .band-head h2 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgb(var(--rgb-accent)); }
-    .band-num {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--faint);
-      letter-spacing: 0.1em;
-    }
-
-    .bento {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;
-    }
-    .bento-card { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
-    .span-8 { grid-column: span 8; }
-    .span-12 { grid-column: span 12; }
-
-    .card-tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: rgb(var(--rgb-accent));
-    }
-    .bento-card h3 {
-      font-family: 'Syne', sans-serif; font-size: 1.45rem; line-height: 1.18; letter-spacing: -0.02em;
-    }
-    .bento-card p { color: var(--muted); font-size: 0.96rem; }
-
-    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 4px; }
-    .mini-tile { padding: 12px 14px; }
-    .mini-tile b { display: block; font-size: 0.88rem; margin-bottom: 2px; }
-    .mini-tile span { font-size: 0.78rem; color: var(--muted); }
-
-    .eco-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .eco-pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 6px 11px;
-      border-radius: 999px; background: var(--inset-bg); border: 1px solid var(--inset-border);
-      color: var(--fg);
-    }
-
-    /* Privacy Manifesto Band */
-    .manifesto {
-      padding: 40px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
-    }
-    .manifesto-quote {
-      font-family: 'Instrument Serif', serif; font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-      line-height: 1.15; letter-spacing: -0.01em;
-    }
-    .manifesto-list { list-style: none; display: grid; gap: 12px; }
-    .manifesto-list li {
-      padding: 12px 16px; font-size: 0.92rem; color: var(--muted);
-    }
-    .manifesto-list li strong { color: var(--fg); }
-
-    /* Footer */
-    footer {
-      padding: 40px 0 64px; margin-top: 24px;
-      border-top: 1px solid var(--inset-border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-      font-size: 0.88rem; color: var(--muted);
-    }
-    footer a { color: var(--fg); text-decoration: none; }
-    footer a:hover { color: rgb(var(--rgb-accent)); }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .hero, .manifesto { grid-template-columns: 1fr; }
-      .span-7, .span-5, .span-4, .span-8 { grid-column: span 12; }
-      .nav-links a.hide-sm { display: none; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArIS Voice AI: a private voice assistant for Android</title>
+  <meta name="description" content="A private voice assistant for Android with an offline wake word, Google Home control and spoken doorbell alerts, in English and nine Indian languages. Free, with no ads." />
+  <meta property="og:title" content="ArIS Voice AI" />
+  <meta property="og:description" content="A private voice assistant for Android. Offline wake word, Google Home control and spoken doorbell alerts." />
+  <meta property="og:image" content="http://assistant.aris-studio.co.in/assets/share.png" />
+  <meta property="og:url" content="http://assistant.aris-studio.co.in/" />
+  <meta name="theme-color" content="#06080c" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-  <div class="atmosphere">
-    <div class="blob blob-1" id="blob1"></div>
-    <div class="blob blob-2" id="blob2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <div class="grain"></div>
-
-  <header class="nav-wrap">
-    <nav class="nav glass-surface">
-      <a class="brand" href="/">
-        <img src="assets/app-icon.png" alt="ArIS Voice AI icon" />
-        <span class="brand-name">ArIS Voice AI</span>
-      </a>
-      <div class="nav-links">
-        <a href="#capabilities" class="hide-sm">Capabilities</a>
-        <a href="pc-companion.html">PC Companion</a>
-        <a href="privacy.html">Privacy</a>
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">◐</button>
-      </div>
+  <header class="wrap top">
+    <a class="brand" href="/"><span class="painted">ArIS</span> Voice AI</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="pc-companion.html">PC setup</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- Asymmetric Hero + Signature Interactive Orb -->
-    <section class="hero">
+  <main>
+    <div class="wrap hero">
       <div>
-        <div class="kicker"><span class="pulse-dot"></span> Android Voice Assistant · Zero Subscriptions</div>
-        <h1>Speak naturally.<br />Keep it <em>yours.</em></h1>
-        <p class="hero-copy">
-          <strong>ArIS Voice AI</strong> brings an offline wake word, Google Home control, and spoken doorbell alerts to your Android phone or tablet, in English, Hindi, and eight more Indian languages. Add your own key for the AI provider you prefer, or connect your own PC.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="#get-app">Get ArIS Voice AI</a>
-          <a class="btn-ghost" href="pc-companion.html">Optional PC Companion →</a>
-        </div>
-        <div class="hero-meta">
-          <span>● On-Device Wake Word</span>
-          <span>● Android 8.0+</span>
-          <span>● Zero Tracking Servers</span>
+        <h1>Speak naturally. <span class="painted">Keep it yours.</span></h1>
+        <p class="lead">ArIS Voice AI is a voice assistant for Android phones and tablets. It wakes offline, runs your smart home through Google Home and tells you who is at the door.</p>
+        <div class="actions">
+          <a class="button" href="#get">Get ArIS Voice AI</a>
+          <a href="#privacy">How it stays private</a>
         </div>
       </div>
-
-      <div class="orb-stage glass-surface">
-        <span class="orb-state-pill" id="orbState">Standby · Listening Offline</span>
-        <div class="orb-canvas-wrap" id="orbWrap" title="Click or move cursor to interact with the neural orb">
-          <canvas id="orbCanvas" width="520" height="520"></canvas>
+      <div class="stage">
+        <canvas id="light" data-light="idle" role="img" aria-label="Ribbons of coloured light that move as ArIS listens, thinks and speaks"></canvas>
+        <div class="talk" aria-live="polite">
+          <p id="said">Try an example</p>
+          <p id="reply">In the app, say “Hey Aris”.</p>
         </div>
-        <p class="orb-reply" id="orbReply">In the app, say <strong>“Hey Aris”</strong>. Tap a command below for a preview.</p>
-        <div class="demo-prompts">
-          <button class="demo-chip glass-inset" data-state="Smart Home · Google Home" data-reply="AC turned off in Google Home.">“Turn off bedroom AC”</button>
-          <button class="demo-chip glass-inset" data-state="Doorbell Alert · Live" data-reply="Qubo alert. Front Door. Person detected.">“Front doorbell alert”</button>
-          <button class="demo-chip glass-inset" data-state="On-Device · Offline" data-reply="Starting a timer for 10 minutes.">“Set 10 min timer”</button>
+        <div class="asks">
+          <button type="button" data-reply="AC turned off in Google Home.">Turn off the bedroom AC</button>
+          <button type="button" data-reply="Qubo alert. Front Door. Person detected.">Who was at the door?</button>
+          <button type="button" data-reply="Starting a timer for 10 minutes.">Set a 10 minute timer</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap" id="features">
+      <h2>What it does for you</h2>
+      <div class="features">
+        <div>
+          <h3>Wakes when you call</h3>
+          <p>“Hey Aris” is recognised on your phone while the app is open. It needs no key, no account and no internet.</p>
+        </div>
+        <div>
+          <h3>Handles the everyday things</h3>
+          <p>Alarms, timers, torch, volume, music, battery and opening apps all work without an AI key.</p>
+        </div>
+        <div>
+          <h3>Runs your smart home</h3>
+          <p>Ask for a light, fan or AC and ArIS opens Google Home. Turn on the optional Smart Home Pilot and it finds and taps the right control for you, with a stop button always on screen.</p>
+        </div>
+        <div>
+          <h3>Tells you who is at the door</h3>
+          <p>With your permission, it reads out alerts from Qubo, Ring, Nest, Eufy, Tapo, Alexa, SmartThings, Mi Home and more. Ask “Who was at the door?” to hear the latest ones.</p>
+        </div>
+        <div>
+          <h3>Answers with the AI you choose</h3>
+          <p>Download a model and ask offline, add your own key for Gemini, OpenRouter, NVIDIA, OpenAI or Anthropic, or <a href="pc-companion.html">connect your own PC</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- Asymmetric Capabilities Bento -->
-    <section class="band reveal" id="capabilities">
-      <div class="band-head">
-        <h2>Works alone on Android.<br /><em>Scales</em> with your PC.</h2>
-        <span class="band-num">01 / ARCHITECTURE</span>
-      </div>
-
-      <div class="bento">
-        <article class="bento-card glass-surface span-7">
-          <div>
-            <span class="card-tag">No PC Required</span>
-            <h3>Your choice of AI provider</h3>
-            <p>Alarms, timers, torch, volume, music, battery, and opening apps work without any AI key. For open questions, add your own key for Google Gemini, OpenRouter, NVIDIA, OpenAI, or Anthropic. Gemini, OpenRouter, and NVIDIA have free options with their own limits.</p>
-          </div>
-          <div class="mini-grid">
-            <div class="mini-tile glass-inset">
-              <b>On-Device Wake Word</b>
-              <span>“Hey Aris” is recognized on your phone while the app is open. No key or account.</span>
-            </div>
-            <div class="mini-tile glass-inset">
-              <b>Indian Languages</b>
-              <span>Hindi, Hinglish, Marathi, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Punjabi, and English.</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="bento-card glass-surface span-5">
-          <div>
-            <span class="card-tag">Universal Smart Home</span>
-            <h3>Google Home as your single base</h3>
-            <p>Ask for a light, AC, or fan and the app opens Google Home. Turn on the optional Smart Home Pilot and it uses your AI provider to find and tap the right control there, with a STOP button on screen.</p>
-          </div>
-          <div class="eco-pills">
-            <span class="eco-pill">Google Home</span>
-            <span class="eco-pill">Lights &amp; AC</span>
-            <span class="eco-pill">Fans &amp; Plugs</span>
-            <span class="eco-pill">Smart Home Pilot</span>
-          </div>
-        </article>
-
-        <article class="bento-card glass-surface span-5">
-          <div>
-            <span class="card-tag">Hands-Free Visitor Alerts</span>
-            <h3>Spoken doorbell &amp; camera alerts</h3>
-            <p>Opt in to Notification Access and your phone or tablet reads out alerts from your doorbell and smart-home apps. Ask “Who was at the door?” to hear the latest ones.</p>
-          </div>
-          <div class="eco-pills">
-            <span class="eco-pill">Qubo</span>
-            <span class="eco-pill">Ring</span>
-            <span class="eco-pill">Nest</span>
-            <span class="eco-pill">Eufy</span>
-            <span class="eco-pill">Tapo</span>
-            <span class="eco-pill">Alexa</span>
-            <span class="eco-pill">SmartThings</span>
-            <span class="eco-pill">Mi Home</span>
-          </div>
-        </article>
-
-        <article class="bento-card glass-surface span-7">
-          <div>
-            <span class="card-tag">Optional</span>
-            <h3>Use the AI on your own PC</h3>
-            <p>Run a model with Ollama, or any OpenAI-compatible server, on your own computer. The app connects to it over Tailscale or your home Wi-Fi, so your questions go to your PC instead of a cloud provider.</p>
-          </div>
-          <div>
-            <a class="btn-ghost" href="pc-companion.html">Read the PC Setup Guide →</a>
-          </div>
-        </article>
+    <section class="wrap">
+      <h2>The light shows what it is doing</h2>
+      <div class="figures">
+        <figure><canvas data-light="listening" data-start="3" aria-hidden="true"></canvas><figcaption><b>Listening</b><span>The ring moves with your voice.</span></figcaption></figure>
+        <figure><canvas data-light="thinking" data-start="9" aria-hidden="true"></canvas><figcaption><b>Thinking</b><span>Three lights chase through a knot.</span></figcaption></figure>
+        <figure><canvas data-light="speaking" data-start="5" aria-hidden="true"></canvas><figcaption><b>Speaking</b><span>The answer runs out as a wave.</span></figcaption></figure>
       </div>
     </section>
 
-    <!-- Download / Availability Band -->
-    <section class="band reveal" id="get-app">
-      <div class="band-head">
-        <h2>Install on <em>Android</em></h2>
-        <span class="band-num">02 / AVAILABILITY</span>
-      </div>
-      <div class="bento">
-        <article class="bento-card glass-surface span-12" style="flex-direction: row; flex-wrap: wrap; align-items: center;">
-          <div style="max-width: 640px;">
-            <span class="card-tag">Package: in.co.arisstudio.voiceai</span>
-            <h3>ArIS Voice AI for Android Phones &amp; Tablets</h3>
-            <p>Free · No ads · No subscription to us · Android 8.0+. Currently in testing; coming to Google Play.</p>
-          </div>
-          <div class="cta-row" style="margin: 0;">
-            <a class="btn-primary" href="privacy.html">View Privacy Policy</a>
-            <a class="btn-ghost" href="pc-companion.html">PC Companion Setup</a>
-          </div>
-        </article>
+    <section class="wrap">
+      <h2>Speak the language you think in</h2>
+      <ul class="languages">
+        <li lang="en">English</li><li lang="hi">हिन्दी</li><li>Hinglish</li><li lang="mr">मराठी</li><li lang="ta">தமிழ்</li><li lang="te">తెలుగు</li><li lang="kn">ಕನ್ನಡ</li><li lang="ml">മലയാളം</li><li lang="bn">বাংলা</li><li lang="gu">ગુજરાતી</li><li lang="pa">ਪੰਜਾਬੀ</li>
+      </ul>
+    </section>
+
+    <section class="wrap split" id="privacy">
+      <h2>Your questions never pass through our servers</h2>
+      <div class="facts">
+        <p><b>We have no server to send them to</b>Questions go from your phone straight to the AI provider you chose, or to your own PC. With a downloaded model they stay on the phone.</p>
+        <p><b>Your keys are encrypted</b>Android Keystore protects your AI keys, and they are left out of cloud backups.</p>
+        <p><b>Smart Home Pilot has limits</b>It works only inside Google Home and stops within 5 minutes, or as soon as the screen locks.</p>
+        <p>Speech recognition is done by your phone’s own speech service. The <a href="privacy.html">privacy policy</a> lists everything that leaves your phone, and where it goes.</p>
       </div>
     </section>
 
-    <!-- Privacy Manifesto -->
-    <section class="band reveal">
-      <div class="manifesto glass-surface">
-        <div class="manifesto-quote">
-          “Your API keys stay on <em>your</em> phone. Your questions never pass through our servers.”
-        </div>
-        <ul class="manifesto-list">
-          <li class="glass-inset"><strong>No server of ours:</strong> Questions go from your phone straight to the AI provider you chose, or to your own PC.</li>
-          <li class="glass-inset"><strong>Encrypted keys:</strong> Your AI keys are encrypted with Android Keystore and left out of cloud backups.</li>
-          <li class="glass-inset"><strong>Pilot limits:</strong> It works only inside Google Home, always stops within 5 minutes or when the screen locks, and shows a STOP button.</li>
-        </ul>
-      </div>
+    <section class="wrap get" id="get">
+      <h2>Coming to Google Play</h2>
+      <p>ArIS Voice AI is in testing now. It will be free, with no ads and no subscription, for phones and tablets with Android 8.0 or later.</p>
+      <a href="pc-companion.html">Set up your own PC in the meantime</a>
     </section>
-
-    <footer>
-      <div>© 2026 <strong>ArIS Studio</strong> · <code>assistant.aris-studio.co.in</code></div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="pc-companion.html">PC Companion</a>
-        <a href="#capabilities">Capabilities</a>
-      </div>
-    </footer>
   </main>
 
-  <script>
-    // Theme toggle
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem('aris.theme');
-    if (savedTheme) root.dataset.theme = savedTheme;
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      localStorage.setItem('aris.theme', next);
-    });
-
-    // Subtle parallax aura on cursor move
-    const b1 = document.getElementById('blob1');
-    const b2 = document.getElementById('blob2');
-    window.addEventListener('mousemove', (e) => {
-      const rx = (e.clientX / window.innerWidth - 0.5) * 32;
-      const ry = (e.clientY / window.innerHeight - 0.5) * 32;
-      b1.style.transform = `translate(${rx}px, ${ry}px)`;
-      b2.style.transform = `translate(${-rx * 0.8}px, ${-ry * 0.8}px)`;
-    });
-
-    // Scroll reveals
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('in'); });
-    }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-    // Interactive Neural Voice Orb (Canvas particle sphere)
-    const canvas = document.getElementById('orbCanvas');
-    const ctx = canvas.getContext('2d');
-    const N = 420;
-    const pts = [];
-    for (let i = 0; i < N; i++) {
-      const phi = Math.acos(1 - 2 * (i + 0.5) / N);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      pts.push({ x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta), phase: Math.random() * 6.28 });
-    }
-    let energy = 0.28, targetEnergy = 0.28, mx = 0, my = 0;
-    document.getElementById('orbWrap').addEventListener('mousemove', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
-      my = ((e.clientY - r.top) / r.height - 0.5) * 1.4;
-    });
-    document.getElementById('orbWrap').addEventListener('click', () => {
-      targetEnergy = 1.0;
-      setTimeout(() => { targetEnergy = 0.28; }, 1600);
-    });
-
-    const stateEl = document.getElementById('orbState');
-    const replyEl = document.getElementById('orbReply');
-    document.querySelectorAll('.demo-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        targetEnergy = 1.15;
-        stateEl.textContent = btn.dataset.state;
-        replyEl.textContent = btn.dataset.reply;
-        setTimeout(() => { targetEnergy = 0.32; }, 2200);
-      });
-    });
-
-    let t = 0;
-    function drawOrb() {
-      t += 0.014 + energy * 0.018;
-      energy += (targetEnergy - energy) * 0.06;
-      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, rad = 165;
-      ctx.clearRect(0, 0, w, h);
-
-      // Core jade glow
-      const g = ctx.createRadialGradient(cx, cy, 18, cx, cy, rad * 1.35);
-      g.addColorStop(0, `rgba(52, 211, 153, ${0.34 + energy * 0.22})`);
-      g.addColorStop(0.55, `rgba(234, 179, 8, ${0.10 + energy * 0.08})`);
-      g.addColorStop(1, 'rgba(52, 211, 153, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(cx, cy, rad * 1.35, 0, Math.PI * 2); ctx.fill();
-
-      // Rotating orbital ring
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(t * 0.35);
-      ctx.strokeStyle = `rgba(52, 211, 153, ${0.28 + energy * 0.3})`;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([12, 18]);
-      ctx.beginPath(); ctx.arc(0, 0, rad + 28, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-
-      // 3D particle dust cloud
-      const cosY = Math.cos(t * 0.55 + mx), sinY = Math.sin(t * 0.55 + mx);
-      const cosX = Math.cos(0.3 + my * 0.6), sinX = Math.sin(0.3 + my * 0.6);
-      for (let i = 0; i < N; i++) {
-        const p = pts[i];
-        const ripple = 1 + Math.sin(t * 3.2 + p.phase) * (0.04 + energy * 0.14);
-        let x = p.x * ripple, y = p.y * ripple, z = p.z * ripple;
-        const x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
-        const y2 = y * cosX - z1 * sinX, z2 = y * sinX + z1 * cosX;
-        const depth = (z2 + 1.6) / 2.6;
-        const sx = cx + x1 * rad * (0.72 + depth * 0.32);
-        const sy = cy + y2 * rad * (0.72 + depth * 0.32);
-        const size = (1.3 + depth * 2.4) * (0.9 + energy * 0.35);
-        const alpha = Math.max(0.08, depth * (0.75 + energy * 0.25));
-        ctx.fillStyle = i % 5 === 0
-          ? `rgba(245, 196, 81, ${alpha})`
-          : `rgba(52, 211, 153, ${alpha})`;
-        ctx.beginPath(); ctx.arc(sx, sy, size, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(drawOrb);
-    }
-    drawOrb();
-  </script>
+  <footer class="wrap">
+    <span>© 2026 ArIS Studio</span>
+    <span><a href="privacy.html">Privacy policy</a><a href="pc-companion.html">PC setup</a></span>
+  </footer>
+  <script src="assets/light.js"></script>
 </body>
 </html>

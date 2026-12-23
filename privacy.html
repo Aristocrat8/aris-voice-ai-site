@@ -3,42 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — ArIS Voice AI</title>
-  <link rel="icon" type="image/png" href="assets/app-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #07080c; color: #eef1f7; line-height: 1.7;
-      margin: 0; padding: 32px 20px 80px;
-      background-image: radial-gradient(circle at 85% 10%, rgba(52,211,153,0.14), transparent 45%);
-    }
-    .card {
-      max-width: 820px; margin: 0 auto; padding: 38px 36px;
-      background: rgba(18, 20, 28, 0.68);
-      backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255,255,255,0.11);
-      border-radius: 26px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
-    }
-    a.back { color: #34d399; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block; margin-bottom: 18px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 2rem; margin: 0 0 8px; }
-    h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: #6ee7b7; margin-top: 28px; }
-    .meta { color: rgba(238,241,247,0.6); font-size: 0.9rem; margin-bottom: 24px; }
-    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; color: rgba(238,241,247,0.86); }
-    p { color: rgba(238,241,247,0.86); }
-  </style>
+  <title>Privacy policy: ArIS Voice AI</title>
+  <meta name="theme-color" content="#06080c" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-  <article class="card">
-    <a class="back" href="/">← Back to ArIS Voice AI</a>
-    <h1>Privacy Policy — ArIS Voice AI</h1>
+  <header class="wrap top">
+    <a class="brand" href="/"><span class="painted">ArIS</span> Voice AI</a>
+    <nav aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="pc-companion.html">PC setup</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main class="wrap">
+  <article class="article">
+    <h1>Privacy policy</h1>
     <p class="meta">Effective Date: December 23, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
 
     <p><strong>ArIS Voice AI</strong> is a voice assistant for English and Indian languages. ArIS Studio runs no server that receives your data. We do not show ads, sell data, or track you, and we never receive your API keys, voice, or chat history. Some features send data from your phone to a service you choose. This policy lists each one.</p>
@@ -57,10 +38,10 @@
       <li><strong>Offline Device Commands:</strong> Alarms, timers, flashlight, volume, battery status, app launching, and doorbell history queries are carried out on your device and are not sent to an AI provider. If you speak them, speech recognition works as described in section 1.</li>
     </ul>
 
-    <h2>3. Notification Access (Optional — Doorbell &amp; Smart Home Alerts)</h2>
+    <h2>3. Notification Access (Optional: Doorbell &amp; Smart Home Alerts)</h2>
     <p>Notification Listener access is off by default. If you opt in via Android settings, ArIS Voice AI inspects notifications exclusively from supported smart-home and doorbell apps (Google Home, Qubo, Ring, Nest, Eufy, Blink, Wyze, Arlo, EZVIZ, Hik-Connect, Tapo, Alexa, SmartThings, Mi Home, Philips Hue, Smart Life) solely to read visitor and doorbell alerts aloud and store the latest 30 alerts on your device. Alerts are not sent to an AI provider. Notifications from all other apps are ignored and never stored.</p>
 
-    <h2>4. Accessibility Service (Optional — ArIS Smart Home Pilot)</h2>
+    <h2>4. Accessibility Service (Optional: ArIS Smart Home Pilot)</h2>
     <p><strong>ArIS Smart Home Pilot</strong> (<code>AccessibilityService</code>) is off by default and activates only when you explicitly enable it in Android Accessibility settings and issue a smart-home voice command:</p>
     <ul>
       <li>While it carries out your command, it reads the labels of buttons and devices visible in Google Home, which can include room and device names. It sends your command and these labels to the AI provider or PC you chose, which picks what to tap or scroll.</li>
@@ -74,5 +55,10 @@
     <h2>6. Contact</h2>
     <p>Questions about this Privacy Policy can be directed to ArIS Studio via the developer support email listed on the Google Play Store page for <code>in.co.arisstudio.voiceai</code>.</p>
   </article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 ArIS Studio</span>
+    <span><a href="privacy.html">Privacy policy</a><a href="pc-companion.html">PC setup</a></span>
+  </footer>
 </body>
 </html>
