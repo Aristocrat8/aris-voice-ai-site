@@ -122,3 +122,15 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   .command pre { padding: 18px 18px 62px; }
   .command button { top: auto; bottom: 11px; }
 }
+
+/* Privacy policy */
+.glance { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.glance > div { background: var(--surface); border-radius: 22px; padding: 34px 38px; }
+.glance h2 { font-size: 1.6rem; max-width: none; margin-bottom: 20px; }
+.glance dt { font-weight: 600; } .glance dd { margin: 2px 0 16px; color: #c8d1dd; } .glance dd:last-child { margin-bottom: 0; }
+.policy .step { padding: 52px 0; }
+.policy .step-title h2 { margin-top: 0; font-size: clamp(1.5rem, 2.3vw, 1.85rem); }
+.policy .step ul { list-style: none; padding: 0; } .policy .step li + li { margin-top: 22px; }
+.policy .step strong.lead { display: block; font-size: 1.12rem; }
+.policy-meta { color: var(--soft); font-size: .97rem !important; }
+@media (max-width: 860px) { .glance { grid-template-columns: minmax(0, 1fr); } .glance > div { padding: 26px 24px; } .policy .step { padding: 40px 0; } }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy policy: ArIS Voice AI</title>
   <meta name="theme-color" content="#06080c" />
+  <meta name="description" content="What ArIS Voice AI keeps on your phone, what leaves it, and where it goes." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
@@ -18,30 +19,74 @@
     </nav>
   </header>
   <main class="wrap">
-  <article class="article">
-    <h1>Privacy policy</h1>
-    <p class="meta">Effective Date: December 23, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
+    <div class="setup-hero">
+      <div>
+        <h1>Privacy <span class="painted">policy</span></h1>
+        <p><strong>ArIS Voice AI</strong> is a voice assistant for English and Indian languages. ArIS Studio runs no server that receives your data. We do not show ads, sell data, or track you, and we never receive your API keys, voice, or chat history. Some features send data from your phone to a service you choose. This policy lists each one.</p>
+        <p class="policy-meta">Effective Date: December 23, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
+      </div>
+      <canvas id="lock" role="img" aria-label="A padlock drawn in light, circled by a ribbon"></canvas>
+    </div>
 
-    <p><strong>ArIS Voice AI</strong> is a voice assistant for English and Indian languages. ArIS Studio runs no server that receives your data. We do not show ads, sell data, or track you, and we never receive your API keys, voice, or chat history. Some features send data from your phone to a service you choose. This policy lists each one.</p>
+    <div class="glance">
+      <div>
+        <h2>Stays on your phone</h2>
+        <dl>
+          <dt>Wake word audio</dt><dd>Never recorded, saved or sent.</dd>
+          <dt>Your AI keys</dt><dd>Encrypted, and left out of cloud backups.</dd>
+          <dt>Doorbell alerts</dt><dd>The latest 30, kept only on the device.</dd>
+          <dt>Questions to a downloaded model</dt><dd>Answered offline.</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Leaves your phone</h2>
+        <dl>
+          <dt>Your spoken command</dt><dd>To your phone's speech service, on most phones Google.</dd>
+          <dt>Questions to a cloud AI or your PC</dt><dd>With up to eight recent messages, to the one you chose.</dd>
+          <dt>Smart Home Pilot, if you turn it on</dt><dd>Your command and the labels shown in Google Home, to that same AI.</dd>
+        </dl>
+      </div>
+    </div>
 
-    <h2>1. Microphone, Offline Wake Word &amp; Speech</h2>
+    <div class="policy">
+      <section class="step">
+        <div class="step-title"><h2>1. Microphone, Offline Wake Word &amp; Speech</h2></div>
+        <div class="step-body">
     <ul>
-      <li><strong>On-Device Wake Word:</strong> Optional wake-word detection (<code>"Hey Aris"</code> / <code>"Aris"</code>) is off by default and listens only while the app is open. It runs on your device using Sherpa-ONNX. This audio is not recorded, saved, or sent anywhere.</li>
-      <li><strong>Speech Recognition &amp; Text-to-Speech:</strong> After the wake word or a tap, your spoken command is turned into text by your phone's speech recognition service, and replies are read by its text-to-speech service. On most phones these are provided by Google and may process audio on Google's servers under Google's privacy policy. The app itself does not keep the audio.</li>
+      <li><strong class="lead">On-Device Wake Word:</strong> Optional wake-word detection (<code>"Hey Aris"</code> / <code>"Aris"</code>) is off by default and listens only while the app is open. It runs on your device using Sherpa-ONNX. This audio is not recorded, saved, or sent anywhere.</li>
+      <li><strong class="lead">Speech Recognition &amp; Text-to-Speech:</strong> After the wake word or a tap, your spoken command is turned into text by your phone's speech recognition service, and replies are read by its text-to-speech service. On most phones these are provided by Google and may process audio on Google's servers under Google's privacy policy. The app itself does not keep the audio.</li>
     </ul>
 
-    <h2>2. AI Models &amp; Your Keys</h2>
+    
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-title"><h2>2. AI Models &amp; Your Keys</h2></div>
+        <div class="step-body">
     <ul>
-      <li><strong>On-Device Offline AI Mode (LiteRT-LM):</strong> If you choose <em>On-Device AI (100% Offline)</em> in Settings and tap Download, the app fetches an open-source <code>.litertlm</code> model file directly from Hugging Face (<code>litert-community</code>) into private app storage. Once downloaded, prompts and replies run completely offline on your phone's GPU or CPU and never leave your device. You can delete downloaded models anytime in Settings.</li>
-      <li><strong>Bring-Your-Own AI Key Mode:</strong> When you enter your own API key (Google Gemini, OpenRouter, NVIDIA NIM, OpenAI, or Anthropic), your question and up to eight recent messages from the current chat go directly over HTTPS from your device to that provider. The provider handles them under its own privacy policy, and some free plans allow providers to use submitted text to improve their products. Keys are stored per provider, encrypted locally with Android Keystore AES-256-GCM, and excluded from Android cloud backups (<code>allowBackup="false"</code>).</li>
-      <li><strong>Optional Your Own PC Mode:</strong> If you explicitly configure a local Wi-Fi or Tailscale (<code>*.ts.net</code>) OpenAI-compatible PC server in Settings, the same text goes to your own PC instead. A plain <code>http://</code> address on home Wi-Fi is not encrypted; Tailscale encrypts the connection.</li>
-      <li><strong>Offline Device Commands:</strong> Alarms, timers, flashlight, volume, battery status, app launching, and doorbell history queries are carried out on your device and are not sent to an AI provider. If you speak them, speech recognition works as described in section 1.</li>
+      <li><strong class="lead">On-Device Offline AI Mode (LiteRT-LM):</strong> If you choose <em>On-Device AI (100% Offline)</em> in Settings and tap Download, the app fetches an open-source <code>.litertlm</code> model file directly from Hugging Face (<code>litert-community</code>) into private app storage. Once downloaded, prompts and replies run completely offline on your phone's GPU or CPU and never leave your device. You can delete downloaded models anytime in Settings.</li>
+      <li><strong class="lead">Bring-Your-Own AI Key Mode:</strong> When you enter your own API key (Google Gemini, OpenRouter, NVIDIA NIM, OpenAI, or Anthropic), your question and up to eight recent messages from the current chat go directly over HTTPS from your device to that provider. The provider handles them under its own privacy policy, and some free plans allow providers to use submitted text to improve their products. Keys are stored per provider, encrypted locally with Android Keystore AES-256-GCM, and excluded from Android cloud backups (<code>allowBackup="false"</code>).</li>
+      <li><strong class="lead">Optional Your Own PC Mode:</strong> If you explicitly configure a local Wi-Fi or Tailscale (<code>*.ts.net</code>) OpenAI-compatible PC server in Settings, the same text goes to your own PC instead. A plain <code>http://</code> address on home Wi-Fi is not encrypted; Tailscale encrypts the connection.</li>
+      <li><strong class="lead">Offline Device Commands:</strong> Alarms, timers, flashlight, volume, battery status, app launching, and doorbell history queries are carried out on your device and are not sent to an AI provider. If you speak them, speech recognition works as described in section 1.</li>
     </ul>
 
-    <h2>3. Notification Access (Optional: Doorbell &amp; Smart Home Alerts)</h2>
+    
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-title"><h2>3. Notification Access (Optional: Doorbell &amp; Smart Home Alerts)</h2></div>
+        <div class="step-body">
     <p>Notification Listener access is off by default. If you opt in via Android settings, ArIS Voice AI inspects notifications exclusively from supported smart-home and doorbell apps (Google Home, Qubo, Ring, Nest, Eufy, Blink, Wyze, Arlo, EZVIZ, Hik-Connect, Tapo, Alexa, SmartThings, Mi Home, Philips Hue, Smart Life) solely to read visitor and doorbell alerts aloud and store the latest 30 alerts on your device. Alerts are not sent to an AI provider. Notifications from all other apps are ignored and never stored.</p>
 
-    <h2>4. Accessibility Service (Optional: ArIS Smart Home Pilot)</h2>
+    
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-title"><h2>4. Accessibility Service (Optional: ArIS Smart Home Pilot)</h2></div>
+        <div class="step-body">
     <p><strong>ArIS Smart Home Pilot</strong> (<code>AccessibilityService</code>) is off by default and activates only when you explicitly enable it in Android Accessibility settings and issue a smart-home voice command:</p>
     <ul>
       <li>While it carries out your command, it reads the labels of buttons and devices visible in Google Home, which can include room and device names. It sends your command and these labels to the AI provider or PC you chose, which picks what to tap or scroll.</li>
@@ -49,16 +94,31 @@
       <li>Automatically stops after 5 minutes, stops immediately when the screen locks, and displays an always-visible red <strong>STOP ArIS</strong> button.</li>
     </ul>
 
-    <h2>5. Data Retention &amp; Deletion</h2>
+    
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-title"><h2>5. Data Retention &amp; Deletion</h2></div>
+        <div class="step-body">
     <p>Preferences, encrypted API keys, and recent doorbell alerts are stored only on your device. Chat messages are kept in memory and disappear when the app closes. Text already sent to an AI provider is kept or deleted under that provider's policy. Erase everything anytime in <strong>Settings &rarr; Clear All Keys &amp; Local History</strong> or by uninstalling the app.</p>
 
-    <h2>6. Contact</h2>
+    
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-title"><h2>6. Contact</h2></div>
+        <div class="step-body">
     <p>Questions about this Privacy Policy can be directed to ArIS Studio via the developer support email listed on the Google Play Store page for <code>in.co.arisstudio.voiceai</code>.</p>
-  </article>
+        </div>
+      </section>
+    </div>
   </main>
   <footer class="wrap">
     <span>© 2026 ArIS Studio</span>
     <span><a href="privacy.html">Privacy policy</a><a href="pc-companion.html">PC setup</a></span>
   </footer>
+  <script src="assets/lock.js"></script>
 </body>
 </html>
