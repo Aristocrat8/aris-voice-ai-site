@@ -23,7 +23,7 @@
       <div>
         <h1>Privacy <span class="painted">policy</span></h1>
         <p><strong>ArIS Voice AI</strong> is a voice assistant for English and Indian languages. ArIS Studio runs no server that receives your data. We do not show ads, sell data, or track you, and we never receive your API keys, voice, or chat history. Some features send data from your phone to a service you choose. This policy lists each one.</p>
-        <p class="policy-meta">Effective Date: December 23, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
+        <p class="policy-meta">Effective Date: December 24, 2026 &middot; Package: <code>in.co.arisstudio.voiceai</code> &middot; Domain: <code>assistant.aris-studio.co.in</code> &middot; Developer: ArIS Studio</p>
       </div>
       <canvas id="lock" role="img" aria-label="A padlock drawn in light, circled by a ribbon"></canvas>
     </div>
@@ -44,6 +44,8 @@
         <dl>
           <dt>Your spoken command</dt><dd>To your phone's speech service, on most phones Google.</dd>
           <dt>Questions to a cloud AI or your PC</dt><dd>With up to eight recent messages, to the one you chose.</dd>
+          <dt>Questions about recent facts, if web search is on</dt><dd>To Google Gemini, which looks them up in Google Search.</dd>
+          <dt>AI answers read by an online voice</dt><dd>To your phone's speech service, on most phones Google.</dd>
           <dt>Google Home commands, if you connect it</dt><dd>To Google only, never to an AI provider.</dd>
           <dt>Smart Home Pilot, if you turn it on</dt><dd>Your command and the labels shown in Google Home, to that same AI.</dd>
         </dl>
@@ -57,6 +59,7 @@
     <ul>
       <li><strong class="lead">On-Device Wake Word:</strong> Optional wake-word detection (<code>"Hey Aris"</code> / <code>"Aris"</code>) is off by default and listens only while the app is open. It runs on your device using Sherpa-ONNX. This audio is not recorded, saved, or sent anywhere.</li>
       <li><strong class="lead">Speech Recognition &amp; Text-to-Speech:</strong> After the wake word or a tap, your spoken command is turned into text by your phone's speech recognition service, and replies are read by its text-to-speech service. On most phones these are provided by Google and may process audio on Google's servers under Google's privacy policy. The app itself does not keep the audio.</li>
+      <li><strong class="lead">Online Voices:</strong> When <em>Online voices</em> is on in Settings, the text of an AI answer may be sent over the internet by your phone's text-to-speech service to create a more detailed voice. It is on by default when you use a cloud AI, and off by default with on-device AI or your own PC. Answers about your home, doorbell and phone always use the offline voice. You can turn online voices off anytime in Settings.</li>
     </ul>
 
     
@@ -69,6 +72,7 @@
     <ul>
       <li><strong class="lead">On-Device Offline AI Mode (LiteRT-LM):</strong> If you choose <em>On-Device AI (100% Offline)</em> in Settings and tap Download, the app fetches an open-source <code>.litertlm</code> model file directly from Hugging Face (<code>litert-community</code>) into private app storage. Once downloaded, prompts and replies run completely offline on your phone's GPU or CPU and never leave your device. You can delete downloaded models anytime in Settings.</li>
       <li><strong class="lead">Bring-Your-Own AI Key Mode:</strong> When you enter your own API key (Google Gemini, OpenRouter, NVIDIA NIM, OpenAI, or Anthropic), your question and up to eight recent messages from the current chat go directly over HTTPS from your device to that provider. The provider handles them under its own privacy policy, and some free plans allow providers to use submitted text to improve their products. Keys are stored per provider, encrypted locally with Android Keystore AES-256-GCM, and excluded from Android cloud backups (<code>allowBackup="false"</code>).</li>
+      <li><strong class="lead">Web Search:</strong> When <em>Web search</em> is on and a Gemini key is saved, questions that need recent facts, such as news, weather or scores, go to Google Gemini with your key, and Gemini looks them up in Google Search. If Gemini is also your chosen AI, up to eight recent messages go with the question. With any other AI, only the question or a short search phrase is sent. Google handles this under its own terms and privacy policy. Web search is on by default only when Gemini is your chosen AI, and you can turn it off anytime in Settings.</li>
       <li><strong class="lead">Optional Your Own PC Mode:</strong> If you explicitly configure a local Wi-Fi or Tailscale (<code>*.ts.net</code>) OpenAI-compatible PC server in Settings, the same text goes to your own PC instead. A plain <code>http://</code> address on home Wi-Fi is not encrypted; Tailscale encrypts the connection.</li>
       <li><strong class="lead">Offline Device Commands:</strong> Alarms, timers, flashlight, volume, battery status, app launching, and doorbell history queries are carried out on your device and are not sent to an AI provider. If you speak them, speech recognition works as described in section 1.</li>
     </ul>
